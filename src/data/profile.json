@@ -8,14 +8,19 @@
   "photo": "/images/profile.svg",
   "tagline": "Graduate researcher in Biosystems and Agricultural Engineering at Oklahoma State University. I write about my research, the methods behind it, and what I learn along the way.",
   "bio": "I am a graduate student in the Department of Biosystems and Agricultural Engineering at Oklahoma State University. Replace this paragraph from the admin portal (Site settings → Profile) with a few sentences about your background, your research questions, and what you are working toward.",
-  "interests": ["Agricultural engineering", "Biosystems", "Sensing and data", "Sustainable agriculture"],
-  "email": "your.email@okstate.edu",
-  "cv": "",
+  "interests": [
+    "Agricultural Robotics",
+    "Mobile Robotics",
+    "Intelligent Sensing",
+    "Mechatronics"
+  ],
+  "email": "duvishka.kumburage@gmail.com",
+  "cv": "/images/uploads/CV_DK.pdf",
   "links": {
-    "scholar": "",
+    "scholar": "https://scholar.google.com/citations?user=qt9kE38AAAAJ&hl=en",
     "orcid": "",
     "researchgate": "",
-    "linkedin": "",
-    "github": ""
+    "linkedin": "linkedin.com/in/duvishka-kaveen-79a8121b4",
+    "github": "https://github.com/duvi99"
   }
 }
