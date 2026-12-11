@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import profile from '../data/profile.json';
+
+const l = profile.links as Record<string, string>;
+const social = [
+  { key: 'scholar', label: 'Google Scholar' },
+  { key: 'orcid', label: 'ORCID' },
+  { key: 'researchgate', label: 'ResearchGate' },
+  { key: 'linkedin', label: 'LinkedIn' },
+  { key: 'github', label: 'GitHub' },
+].filter((s) => l[s.key]);
+---
+<Base title="About & CV" description={`About ${profile.name}: background, CV and contact.`}>
+  <div class="wrap">
+    <header class="page-head">
+      <span class="kicker">About</span>
+      <h1>About &amp; CV<span class="dot">.</span></h1>
+    </header>
+
+    <div class="grid">
+      <div class="side">
+        <img src={profile.photo} alt={`Portrait of ${profile.name}`} class="photo" />
+        <div class="facts">
+          <div><span class="mono">Role</span><p>{profile.role}</p></div>
+          <div><span class="mono">Department</span><p>{profile.department}</p></div>
+          <div><span class="mono">Institution</span><p>{profile.institution}</p></div>
+          <div><span class="mono">Based in</span><p>{profile.location}</p></div>
+        </div>
+      </div>
+
+      <div class="main">
+        <p class="lede">{profile.bio}</p>
+
+        <h2>Research interests</h2>
+        <div class="chips">{profile.interests.map((i) => <span class="chip">{i}</span>)}</div>
+
+        <h2>Curriculum vitae</h2>
+        {profile.cv
+          ? <a href={profile.cv} class="btn" target="_blank" rel="noopener">Download CV (PDF) <span class="arrow">↓</span></a>
+          : <p class="muted">CV coming soon. Upload a PDF in the admin portal under Site settings → Profile.</p>}
+
+        <h2 id="contact">Contact</h2>
+        <p class="muted">The best way to reach me is by email. I'm happy to talk about research, collaborations, or graduate school.</p>
+        <a href={`mailto:${profile.email}`} class="email">{profile.email}</a>
+        {social.length > 0 && (
+          <div class="social">{social.map((s) => <a href={l[s.key]} class="chip" target="_blank" rel="noopener">{s.label} ↗</a>)}</div>
+        )}
+      </div>
+    </div>
+  </div>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 64px; }
+  .photo { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; border: 1px solid var(--line); }
+  .facts { margin-top: 24px; display: flex; flex-direction: column; }
+  .facts > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .facts p { font-weight: 500; margin-top: 2px; }
+  .lede { font-size: 22px; line-height: 1.5; color: var(--ink); letter-spacing: -0.01em; }
+  h2 { font-size: 24px; margin: 44px 0 14px; scroll-margin-top: 24px; }
+  .chips, .social { display: flex; flex-wrap: wrap; gap: 8px; }
+  .social { margin-top: 18px; }
+  .muted { color: var(--ink-2); }
+  .email { display: inline-block; margin-top: 12px; font-size: clamp(22px, 3vw, 32px); font-weight: 650; letter-spacing: -0.02em; border-bottom: 2px solid var(--accent); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 36px; } .side { max-width: 320px; } }
+</style>

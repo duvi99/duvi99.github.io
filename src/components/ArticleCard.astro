@@ -1,0 +1,22 @@
+---
+import Thumb from './Thumb.astro';
+import { formatDate, readingTime, type Article } from '../lib/utils';
+interface Props { article: Article }
+const { article } = Astro.props;
+const d = article.data;
+---
+<a href={`/articles/${article.id}/`} class="card">
+  <Thumb src={d.cover} alt={d.coverAlt} label={d.category} />
+  <div class="meta"><span class="kicker">{d.category}</span><span class="mono">{readingTime(article.body)} min read</span></div>
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+  <span class="mono date">{formatDate(d.date)}</span>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .meta { display: flex; gap: 12px; margin-top: 8px; align-items: baseline; }
+  h3 { font-size: 22px; }
+  .card:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  p { color: var(--ink-2); font-size: 15.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .date { font-size: 10.5px; }
+</style>

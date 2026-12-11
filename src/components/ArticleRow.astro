@@ -1,0 +1,24 @@
+---
+import Thumb from './Thumb.astro';
+import { formatDate, type Article } from '../lib/utils';
+interface Props { article: Article }
+const { article } = Astro.props;
+const d = article.data;
+---
+<a href={`/articles/${article.id}/`} class="row">
+  <div class="text">
+    <span class="kicker">{d.category}</span>
+    <h3>{d.title}</h3>
+    <span class="mono date">{formatDate(d.date)}</span>
+  </div>
+  <Thumb src={d.cover} alt={d.coverAlt} label={d.category} ratio="1 / 1" class="sq" />
+</a>
+<style>
+  .row { display: grid; grid-template-columns: 1fr 88px; gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .row:first-child { padding-top: 4px; }
+  .text { display: flex; flex-direction: column; gap: 6px; }
+  h3 { font-size: 17.5px; font-weight: 600; letter-spacing: -0.015em; }
+  .row:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+  .date { font-size: 10.5px; }
+  .row :global(.sq) { border-radius: 10px; }
+</style>

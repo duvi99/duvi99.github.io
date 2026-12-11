@@ -1,0 +1,21 @@
+{
+  "name": "Duvishka Kumburage",
+  "shortName": "Duvishka",
+  "role": "Graduate Student",
+  "department": "Biosystems and Agricultural Engineering",
+  "institution": "Oklahoma State University",
+  "location": "Stillwater, Oklahoma, US",
+  "photo": "/images/profile.svg",
+  "tagline": "Graduate researcher in Biosystems and Agricultural Engineering at Oklahoma State University. I write about my research, the methods behind it, and what I learn along the way.",
+  "bio": "I am a graduate student in the Department of Biosystems and Agricultural Engineering at Oklahoma State University. Replace this paragraph from the admin portal (Site settings → Profile) with a few sentences about your background, your research questions, and what you are working toward.",
+  "interests": ["Agricultural engineering", "Biosystems", "Sensing and data", "Sustainable agriculture"],
+  "email": "your.email@okstate.edu",
+  "cv": "",
+  "links": {
+    "scholar": "",
+    "orcid": "",
+    "researchgate": "",
+    "linkedin": "",
+    "github": ""
+  }
+}

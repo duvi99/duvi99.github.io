@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles, allTags, slugify, type Article } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return allTags(articles).map(([tag]) => ({
+    params: { tag: slugify(tag) },
+    props: { tag, list: articles.filter((a) => a.data.tags.includes(tag)) },
+  }));
+}
+interface Props { tag: string; list: Article[] }
+const { tag, list } = Astro.props;
+---
+<Base title={`Topic: ${tag}`}>
+  <div class="wrap">
+    <header class="page-head">
+      <a href="/articles" class="mono link-hover">← All articles</a>
+      <h1 style="margin-top:18px">#{tag}<span class="dot">.</span></h1>
+      <p>{list.length} {list.length === 1 ? 'article' : 'articles'} on this topic.</p>
+    </header>
+    <div class="cards">{list.map((a) => <ArticleCard article={a} />)}</div>
+  </div>
+</Base>
+<style>
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 28px; }
+  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+</style>

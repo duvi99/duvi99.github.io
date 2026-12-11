@@ -1,0 +1,9 @@
+---
+interface Props { src?: string; alt?: string; label?: string; ratio?: string; class?: string; eager?: boolean }
+const { src, alt = '', label = '', ratio = '16 / 10', class: cls, eager = false } = Astro.props;
+---
+<div class:list={['thumb', cls]} style={`aspect-ratio: ${ratio}`}>
+  {src
+    ? <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    : <div class="thumb-fallback">{label}</div>}
+</div>

@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import profile from '../data/profile.json';
+
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
+const years = [...new Set(pubs.map((p) => p.data.year))];
+const surname = profile.name.split(' ').slice(-1)[0];
+const highlight = (authors: string) => authors.replace(new RegExp(`(${surname}[^,]*,?[^,]*)`), '<strong>$1</strong>');
+---
+<Base title="Publications" description="Journal articles, conference papers, talks and posters.">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="kicker">Output</span>
+      <h1>Publications<span class="dot">.</span></h1>
+      <p>Journal articles, conference papers, talks and posters.{profile.links.scholar && <> Also on <a href={profile.links.scholar} class="link-hover" style="color:var(--accent)">Google Scholar</a>.</>}</p>
+    </header>
+
+    {years.map((y) => (
+      <section class="year">
+        <h2 class="mono">{y}</h2>
+        <ol>
+          {pubs.filter((p) => p.data.year === y).map((p) => (
+            <li class:list={{ placeholder: p.data.placeholder }}>
+              <span class="type">{p.data.type}</span>
+              <div>
+                <h3>{p.data.title}</h3>
+                <p class="authors" set:html={highlight(p.data.authors)} />
+                <p class="venue">{p.data.venue}, {p.data.year}</p>
+                <div class="links">
+                  {p.data.doi && <a href={p.data.doi.startsWith('http') ? p.data.doi : `https://doi.org/${p.data.doi}`} target="_blank" rel="noopener">DOI ↗</a>}
+                  {p.data.pdf && <a href={p.data.pdf} target="_blank" rel="noopener">PDF ↗</a>}
+                  {p.data.link && <a href={p.data.link} target="_blank" rel="noopener">Link ↗</a>}
+                  {p.data.code && <a href={p.data.code} target="_blank" rel="noopener">Code ↗</a>}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .year { display: grid; grid-template-columns: 140px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .year h2 { font-size: 14px; color: var(--accent); }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+  li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; }
+  .type { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding-top: 4px; }
+  h3 { font-size: 20px; letter-spacing: -0.015em; }
+  .authors { color: var(--ink-2); margin-top: 6px; font-size: 15.5px; }
+  .authors :global(strong) { color: var(--ink); }
+  .venue { color: var(--muted); font-style: italic; font-size: 15px; margin-top: 2px; }
+  .links { display: flex; gap: 16px; margin-top: 8px; font-family: var(--mono); font-size: 12px; }
+  .links a { color: var(--accent); }
+  .links a:hover { text-decoration: underline; }
+  .placeholder h3::before { content: 'Example · '; color: var(--muted); font-weight: 500; }
+  @media (max-width: 720px) { .year, li { grid-template-columns: 1fr; gap: 8px; } }
+</style>

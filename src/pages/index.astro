@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import Thumb from '../components/Thumb.astro';
+import ArticleRow from '../components/ArticleRow.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import profile from '../data/profile.json';
+import { getArticles, formatDate, readingTime, allTags, slugify } from '../lib/utils';
+
+const articles = await getArticles();
+const [lead, ...rest] = articles;
+const recent = rest.slice(0, 4);
+const featured = articles.filter((a) => a.data.featured).slice(0, 3);
+const picks = featured.length ? featured : articles.slice(0, 3);
+const top = [...articles.filter((a) => a.data.featured), ...articles.filter((a) => !a.data.featured)].slice(0, 6);
+const tags = allTags(articles).slice(0, 14);
+---
+<Base>
+  <div class="wrap">
+    <div class="meta-row mono">
+      <span>{articles.length} {articles.length === 1 ? 'article' : 'articles'}</span>
+      <span class="hide-sm">Research · Notes · Methods</span>
+      <span>{lead ? `Updated ${formatDate(lead.data.date, 'short')}` : 'Welcome'}</span>
+    </div>
+
+    <!-- Intro -->
+    <section class="intro">
+      <div class="me">
+        <img src={profile.photo} alt={`Portrait of ${profile.name}`} class="portrait" width="132" height="132" />
+        <div>
+          <h1>{profile.name}<span class="dot">.</span></h1>
+          <p class="role">{profile.role} · {profile.department} · {profile.institution}</p>
+          <p class="tagline">{profile.tagline}</p>
+          <div class="actions">
+            <a href="/articles" class="btn">Read articles <span class="arrow">↗</span></a>
+            <a href="/about" class="ghost link-hover">About &amp; CV →</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="picks">
+        <div class="picks-head"><span class="kicker">Featured writing</span><span class="mono">Selected</span></div>
+        {picks.map((a, i) => (
+          <a href={`/articles/${a.id}/`} class="pick">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="pick-body">
+              <span class="mono">{a.data.category}</span>
+              <span class="pick-title">{a.data.title}</span>
+            </span>
+            <span class="pick-arrow">↗</span>
+          </a>
+        ))}
+      </aside>
+    </section>
+
+    <!-- Main: recent list + lead story -->
+    {lead && (
+      <section class="main">
+        <div class="recent">
+          <div class="mono label">Recent articles</div>
+          {recent.map((a) => <ArticleRow article={a} />)}
+          <a href="/articles" class="all link-hover">All articles →</a>
+        </div>
+
+        <a href={`/articles/${lead.id}/`} class="lead">
+          <Thumb src={lead.data.cover} alt={lead.data.coverAlt} label={lead.data.category} ratio="16 / 9.5" eager />
+          <div class="lead-meta"><span class="kicker">{lead.data.category}</span><span class="mono">{readingTime(lead.body)} min read</span></div>
+          <h2>{lead.data.title}</h2>
+          <p>{lead.data.summary}</p>
+          <div class="byline"><strong>{profile.name}</strong><span class="mono">{formatDate(lead.data.date)}</span></div>
+        </a>
+      </section>
+    )}
+
+    <!-- Bottom: easy navigation -->
+    <section class="explore">
+      <div class="section-head">
+        <h2>Top articles</h2>
+        <a href="/articles" class="mono link-hover">View all →</a>
+      </div>
+      <div class="cards">
+        {top.map((a) => <ArticleCard article={a} />)}
+      </div>
+
+      {tags.length > 0 && (
+        <div class="topics">
+          <span class="mono">Browse by topic</span>
+          <div class="chips">
+            {tags.map(([t, n]) => <a href={`/tags/${slugify(t)}/`} class="chip">{t}<small>{n}</small></a>)}
+          </div>
+        </div>
+      )}
+
+      <div class="sections">
+        <a href="/research" class="sec">
+          <span class="mono">01</span><h3>Research</h3><p>Projects I'm working on and what they're about.</p><span class="go">↗</span>
+        </a>
+        <a href="/publications" class="sec">
+          <span class="mono">02</span><h3>Publications</h3><p>Papers, conference talks and posters.</p><span class="go">↗</span>
+        </a>
+        <a href="/about" class="sec">
+          <span class="mono">03</span><h3>About &amp; CV</h3><p>Background, CV download and how to reach me.</p><span class="go">↗</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .meta-row { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--line); }
+
+  .intro { display: grid; grid-template-columns: 1.65fr 1fr; gap: 56px; padding: 44px 0 52px; border-bottom: 1px solid var(--line); }
+  .me { display: flex; gap: 28px; align-items: flex-start; }
+  .portrait { width: 132px; height: 132px; border-radius: 22px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); }
+  h1 { font-size: clamp(34px, 4vw, 50px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; }
+  .role { margin-top: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .tagline { margin-top: 16px; color: var(--ink-2); font-size: 18px; max-width: 560px; }
+  .actions { display: flex; gap: 22px; align-items: center; margin-top: 24px; }
+  .ghost { font-weight: 600; font-size: 15px; }
+
+  .picks-head { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .pick { display: grid; grid-template-columns: 34px 1fr 16px; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .num { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 1px; }
+  .pick-body { display: flex; flex-direction: column; gap: 4px; }
+  .pick-body .mono { font-size: 10.5px; }
+  .pick-title { font-weight: 600; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; }
+  .pick:hover .pick-title { text-decoration: underline; text-underline-offset: 3px; }
+  .pick-arrow { color: var(--muted); font-size: 13px; }
+
+  .main { display: grid; grid-template-columns: 1fr 1.75fr; gap: 0; padding: 40px 0 56px; }
+  .recent { padding-right: 36px; border-right: 1px solid var(--line); }
+  .label { margin-bottom: 18px; }
+  .all { display: inline-block; margin-top: 18px; font-weight: 600; font-size: 15px; }
+  .lead { padding-left: 36px; display: flex; flex-direction: column; }
+  .lead-meta { display: flex; gap: 14px; margin-top: 22px; align-items: baseline; }
+  .lead h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 650; letter-spacing: -0.035em; margin-top: 10px; }
+  .lead:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .lead p { margin-top: 14px; color: var(--ink-2); font-size: 18px; max-width: 620px; }
+  .byline { display: flex; gap: 14px; align-items: baseline; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+
+  .explore { border-top: 1px solid var(--line); padding-top: 44px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 26px; }
+  .section-head h2 { font-size: 34px; letter-spacing: -0.035em; font-weight: 700; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
+
+  .topics { margin-top: 52px; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; gap: 24px; align-items: center; }
+  .topics > .mono { flex-shrink: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+  .sec {
+    position: relative; padding: 24px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 8px; transition: border-color .2s, transform .2s;
+  }
+  .sec:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .sec h3 { font-size: 24px; margin-top: 18px; }
+  .sec p { color: var(--muted); font-size: 15px; }
+  .go { position: absolute; top: 20px; right: 22px; color: var(--accent); }
+
+  @media (max-width: 1000px) {
+    .intro { grid-template-columns: 1fr; gap: 36px; }
+    .main { grid-template-columns: 1fr; }
+    .recent { padding-right: 0; border-right: 0; order: 2; margin-top: 40px; }
+    .lead { padding-left: 0; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .hide-sm { display: none; }
+    .me { flex-direction: column; gap: 20px; }
+    .portrait { width: 96px; height: 96px; border-radius: 18px; }
+    .cards, .sections { grid-template-columns: 1fr; }
+    .topics { flex-direction: column; align-items: flex-start; }
+  }
+</style>

@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <canvas class="field field--mark" aria-hidden="true"></canvas>
+      <span>{{ site.title }}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
+    </nav>
+  </div>
+</header>

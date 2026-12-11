@@ -1,0 +1,51 @@
+---
+import profile from '../data/profile.json';
+
+const year = new Date().getFullYear();
+const l = profile.links as Record<string, string>;
+const social = [
+  { key: 'scholar', label: 'Google Scholar' },
+  { key: 'orcid', label: 'ORCID' },
+  { key: 'researchgate', label: 'ResearchGate' },
+  { key: 'linkedin', label: 'LinkedIn' },
+  { key: 'github', label: 'GitHub' },
+].filter((s) => l[s.key]);
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="grid">
+      <div class="about">
+        <a href="/" class="name">{profile.name}<span class="dot">.</span></a>
+        <p>{profile.role}, {profile.department}, {profile.institution}.</p>
+      </div>
+      <div>
+        <div class="mono head">Sections</div>
+        <a href="/articles" class="link-hover">Articles</a>
+        <a href="/research" class="link-hover">Research</a>
+        <a href="/publications" class="link-hover">Publications</a>
+        <a href="/about" class="link-hover">About &amp; CV</a>
+      </div>
+      <div>
+        <div class="mono head">Connect</div>
+        <a href={`mailto:${profile.email}`} class="link-hover">Email</a>
+        {social.map((s) => <a href={l[s.key]} class="link-hover" target="_blank" rel="noopener">{s.label}</a>)}
+        <a href="/rss.xml" class="link-hover">RSS feed</a>
+      </div>
+    </div>
+    <div class="bottom mono">
+      <span>© {year} {profile.name}</span>
+      <a href="/admin/" class="link-hover">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--line); margin-top: 96px; padding: 56px 0 28px; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  .name { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+  .about p { color: var(--muted); margin-top: 10px; max-width: 380px; font-size: 15px; }
+  .head { margin-bottom: 12px; }
+  .grid > div:not(.about) { display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .bottom { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+</style>

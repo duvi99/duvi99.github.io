@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles, allTags, slugify } from '../../lib/utils';
+
+const articles = await getArticles();
+const categories = [...new Set(articles.map((a) => a.data.category))];
+const tags = allTags(articles);
+---
+<Base title="Articles" description="Writing about my research, methods and experience in graduate school.">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="kicker">Writing</span>
+      <h1>Articles<span class="dot">.</span></h1>
+      <p>Notes on my research, the methods behind it, and things I learn along the way.</p>
+    </header>
+
+    <div class="filters" role="tablist">
+      <button class="chip on" data-cat="all">All</button>
+      {categories.map((c) => <button class="chip" data-cat={c}>{c}</button>)}
+    </div>
+
+    <div class="cards">
+      {articles.map((a) => <div class="item" data-cat={a.data.category}><ArticleCard article={a} /></div>)}
+    </div>
+
+    {tags.length > 0 && (
+      <div class="tags">
+        <span class="mono">Topics</span>
+        <div class="chiprow">{tags.map(([t, n]) => <a href={`/tags/${slugify(t)}/`} class="chip">{t}<small>{n}</small></a>)}</div>
+      </div>
+    )}
+  </div>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters .chip');
+  const items = document.querySelectorAll<HTMLElement>('.item');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      buttons.forEach((x) => x.classList.toggle('on', x === b));
+      const cat = b.dataset.cat;
+      items.forEach((i) => (i.hidden = cat !== 'all' && i.dataset.cat !== cat));
+    })
+  );
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .filters .chip { cursor: pointer; font: inherit; font-size: 14px; }
+  .filters .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 28px; }
+  .tags { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; gap: 24px; align-items: center; }
+  .chiprow { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } .tags { flex-direction: column; align-items: flex-start; } }
+</style>

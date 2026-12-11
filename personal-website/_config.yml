@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------
+# Site settings. Edit these first.
+# ---------------------------------------------------------------
+title: Duvishka Kumburage
+tagline: Notes on pores, rocks and the models we build of them.
+description: >-
+  Personal site and blog. Writing about pore-scale simulation,
+  petrophysics and machine learning for geoscience.
+author:
+  name: Duvishka Kumburage
+  role: Graduate Student
+  affiliation: Biosystems and Agricultural Engineering, Oklahoma State University
+  email: duvishka.kumburage@okstate.edu
+  github: your-github-username
+  scholar: ""        # full Google Scholar URL, or leave empty
+  linkedin: ""       # LinkedIn username, or leave empty
+  cv: ""             # e.g. /assets/cv.pdf after you upload it
+
+# For a repo named yourusername.github.io keep baseurl empty.
+url: "https://your-github-username.github.io"
+baseurl: ""
+
+# ---------------------------------------------------------------
+# Build settings. You normally don't need to touch these.
+# ---------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+permalink: /blog/:year/:title/
+timezone: America/Chicago
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

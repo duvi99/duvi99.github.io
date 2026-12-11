@@ -1,0 +1,26 @@
+---
+layout: default
+title: Writing
+---
+<header class="page-intro">
+  <h1 class="page__title">Writing</h1>
+  <p>Research notes, explainers and the occasional opinion. New posts also go out by <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+</header>
+
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<section class="year" aria-labelledby="y{{ year.name }}">
+  <h2 class="year__label" id="y{{ year.name }}">{{ year.name }}</h2>
+  <ol class="post-list">
+    {% for post in year.items %}
+    <li class="post-item">
+      <time class="post-item__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d' }}</time>
+      <div>
+        <h3 class="post-item__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="post-item__excerpt">{{ post.excerpt | strip_html | truncatewords: 32 }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
