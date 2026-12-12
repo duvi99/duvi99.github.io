@@ -24,8 +24,6 @@ After that project, I chose greenhouse robotics for my undergraduate final proje
 
 ![Robot scanning its surrounding](/images/uploads/Autonomous%20Rover%20Scanning%20Golden%20Fields.png)
 
-_Images you drag into the editor are uploaded with the article._
-
 ### What I'm working on now
 
 I'm now doing agricultural robotics research at Oklahoma State University. Over the past few months I've had to teach myself a lot of the basics and procedures, and I'm still learning.
