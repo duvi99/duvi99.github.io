@@ -6,8 +6,8 @@
   "institution": "Oklahoma State University",
   "location": "Stillwater, Oklahoma, US",
   "photo": "/images/uploads/headshot.svg",
-  "tagline": "Graduate researcher in Biosystems and Agricultural Engineering at Oklahoma State University. I write about my research, the methods behind it, and what I learn along the way.",
-  "bio": "I am a graduate student in the Department of Biosystems and Agricultural Engineering at Oklahoma State University. Replace this paragraph from the admin portal (Site settings → Profile) with a few sentences about your background, your research questions, and what you are working toward.",
+  "tagline": "Graduate student at Oklahoma State University working on localization and navigation for agricultural robots. I write about my research, the methods behind it, and what I learn along the way.",
+  "bio": "I'm a graduate student in the Department of Biosystems and Agricultural Engineering at Oklahoma State University. I completed my bachelor's degree in Mechatronics Systems Engineering at the University of Moratuwa, Sri Lanka, and narrowed my interests to agricultural robotics, a multidisciplinary field that addresses many of the challenges modern farming faces.\n\nRobotics never stands on its own. It draws on mechanical and electrical systems, electronics and power, control systems, and artificial intelligence and computer vision, and a working robot needs all of them to come together.\n\nMy current research focuses on localization and navigation for agricultural robots. Compared with indoor environments, a field is dynamic and much harder to work in. The ground is uneven, crops and lighting change, and conditions rarely stay the same from one day to the next. My goal is to find reliable solutions to these problems by combining robotics with AI.",
   "interests": [
     "Agricultural Robotics",
     "Mobile Robotics",
