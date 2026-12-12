@@ -6,7 +6,7 @@ category: Notes
 tags:
   - writing
   - graduate school
-cover: /images/uploads/Sunset Farm Robot Fieldwork.png
+cover: /images/uploads/Golden Hour Farming Technology.png
 coverAlt: Abstract topographic contour lines in shades of green
 featured: true
 draft: false
@@ -22,7 +22,7 @@ I got hooked in my sophomore year, when I started a project on an agricultural f
 
 After that project, I chose greenhouse robotics for my undergraduate final project. It gave me a much better foundation in the field, and it showed me how different the problems are for an outdoor field robot compared with an indoor robot.
 
-![Abstract field-like pattern with crop rows](/images/uploads/sample-crop.jpg)
+![Robot scanning its surrounding](/images/uploads/Autonomous%20Rover%20Scanning%20Golden%20Fields.png)
 
 _Images you drag into the editor are uploaded with the article._
 
