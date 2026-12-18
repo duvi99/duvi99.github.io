@@ -8,7 +8,7 @@ tags:
   - ROS2
   - robot simulation
 cover: /images/uploads/Autonomous Rover and Navigation Loop.png
-coverAlt: Abstract blue and green contour pattern
+coverAlt: ''
 featured: true
 draft: false
 ---
