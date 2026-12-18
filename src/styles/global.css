@@ -150,3 +150,7 @@ a:hover .thumb img { transform: scale(1.03); }
   .wrap { padding: 0 18px; }
   .prose { font-size: 17px; }
 }
+
+/* Light/dark image pairs in articles: add #light or #dark to the end of an image URL */
+html:not([data-theme='dark']) img[src$='#dark'],
+[data-theme='dark'] img[src$='#light'] { display: none; }
