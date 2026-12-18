@@ -1,13 +1,13 @@
 ---
 title: 'Autonomous Navigation, Part 1: The Big Picture'
-summary: Sample article. A methods-focused post is a good way to share practical lessons that never make it into a paper.
+summary: Before a robot can drive itself, it has to answer three questions. This post explains localization, perception, path planning and control, how they form one navigation loop, and where ROS 2 and Gazebo fit in.
 date: 2026-11-28
 category: Methods
 tags:
-  - data
-  - sensors
-  - python
-cover: /images/uploads/sample-water.jpg
+  - autonomous navigation
+  - ROS2
+  - robot simulation
+cover: /images/uploads/Autonomous Rover and Navigation Loop.png
 coverAlt: Abstract blue and green contour pattern
 featured: true
 draft: false
