@@ -3,10 +3,13 @@ title: Notes from a field season
 summary: Sample article. Use a post like this to describe fieldwork, what went to plan, what didn't, and what you'd change next time.
 date: 2026-12-05
 category: Fieldwork
-tags: [fieldwork, methods]
+tags:
+  - fieldwork
+  - methods
 cover: /images/uploads/sample-crop.jpg
 coverAlt: Abstract pattern suggesting crop rows
 featured: true
+draft: true
 ---
 
 > **Sample article.** Replace or delete this from the admin portal.
